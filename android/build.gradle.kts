@@ -23,17 +23,13 @@ tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
 
+// flutter_tts uses Java 11, so match its Kotlin target to Java 11.
 subprojects {
-    afterEvaluate {
-        tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
-            sourceCompatibility = "17"
-            targetCompatibility = "17"
-        }
-
+    if (name == "flutter_tts") {
         tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
             compilerOptions {
                 jvmTarget.set(
-                    org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+                    org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
                 )
             }
         }
